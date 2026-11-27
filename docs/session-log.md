@@ -19,6 +19,9 @@ domain: development
 - **수정**: `description` → `SH Compositor`(긴 설명은 README·CLAUDE.md 에 있음). 산출물 전달 위치를 실제로 쓰는 바탕화면 `seonghyun` 폴더로(CLAUDE.md). 버전 1.2.1 → **1.2.2**.
 - 화면·렌더러·서버 코드는 안 건드림 → e2e 대상 아님(규칙 2).
 - **검증**: `npm run typecheck` 통과 · `npm test` **108 통과** · `npm run build`(dist:win 안에서) 통과 · `SH-Compositor-Setup-1.2.2.exe` 생성, 남은 Electron 프로세스 없음.
+- **전달·설치**: `바탕화면\seonghyun\SH-Compositor-Setup-1.2.2.exe`(310 MB, SHA `f13a5629…`), 1.2.1 인스톨러 삭제. 이 PC: 1.2.1 제거·폴더 삭제 → `D:\SH Compositor` 에 1.2.2 설치,
+  exe 파일 설명 `SH Compositor` 확인, 바로가기 `seonghyun\SH Compositor.lnk`. electron-builder 는 `/D=` 경로를 공백에서 잘라서 `HKCU\Software\<앱 GUID>\InstallLocation` 을
+  먼저 써 두고 `/S /currentuser` 로 설치했다. 설정(`%AppData%\sh-compositor`)은 package `name` 기준이라 그대로.
 
 ## 2026-10-29 - 하네스 훅 입력 결함 수정 (코드·버전 변경 없음)
 
