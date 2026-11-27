@@ -31,8 +31,8 @@
    ```bash
    npm run dist:win
    V=$(node -p "require('./package.json').version")
-   rm -f /mnt/c/Users/user/Desktop/SH-Compositor-Setup-*.exe
-   cp "release/SH-Compositor-Setup-$V.exe" /mnt/c/Users/user/Desktop/
+   rm -f /mnt/c/Users/user/Desktop/seonghyun/SH-Compositor-Setup-*.exe
+   cp "release/SH-Compositor-Setup-$V.exe" /mnt/c/Users/user/Desktop/seonghyun/
    ```
 
 ## 버전 정책 (semver `MAJOR.MINOR.PATCH`)

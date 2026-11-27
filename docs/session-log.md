@@ -1,7 +1,7 @@
 ---
 title: 세션 로그
 created: 2026-09-21
-updated: 2026-09-28
+updated: 2026-11-27
 domain: development
 ---
 
@@ -11,6 +11,14 @@ domain: development
 (커밋/푸시는 사용자가 직접·성긴 단위 — git history 를 이력 SSOT 로 삼지 않는다.)
 
 블록 형식: `## YYYY-MM-DD — 제목` 아래에 **요청/피드백 → 수정 → 검증 → 다음** 순서로 간결하게.
+
+## 2026-11-27 — exe 파일 설명을 SH Compositor 로 (v1.2.2)
+
+- **요청**: 설치 앱 이름 규칙(설치 바이너리는 `SH Compositor` 처럼 띄어쓴 이름)에 맞춰, 작업 관리자 등에 보이는 이름까지 맞추고 이 PC 에 다시 설치.
+- **원인**: electron-builder 는 `package.json` `description` 을 exe 파일 설명(FileDescription)으로 넣는다 — 1.2.1 설치본이 "포토샵형 오프라인 이미지 편집기 — Compositor(MIT, macOS)를 …" 로 보였다.
+- **수정**: `description` → `SH Compositor`(긴 설명은 README·CLAUDE.md 에 있음). 산출물 전달 위치를 실제로 쓰는 바탕화면 `seonghyun` 폴더로(CLAUDE.md). 버전 1.2.1 → **1.2.2**.
+- 화면·렌더러·서버 코드는 안 건드림 → e2e 대상 아님(규칙 2).
+- **검증**: `npm run typecheck` 통과 · `npm test` **108 통과** · `npm run build`(dist:win 안에서) 통과 · `SH-Compositor-Setup-1.2.2.exe` 생성, 남은 Electron 프로세스 없음.
 
 ## 2026-10-29 - 하네스 훅 입력 결함 수정 (코드·버전 변경 없음)
 
