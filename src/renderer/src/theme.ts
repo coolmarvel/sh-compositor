@@ -1,12 +1,13 @@
 import { createTheme } from '@mui/material/styles'
 import { ui, color, chrome, font, size, shadow, surface, space } from './styles/tokens'
+import { Glyph } from './components/icons'
 
 /**
  * 클래식 MUI 스킨 (v1.4.0~).
  *
- * 2026-09-21 사용자 지시: sh-messenger·remote-assist 같은 **클래식** UI/UX.
- * 토큰 SSOT 는 `styles/tokens.ts` 이고 이 파일은 MUI 부품을 그 토큰으로 다시 칠하기만 한다.
- * 규칙: 반경 0 · 1px 테두리 · 12px 돋움 · 24px 컨트롤 · 베벨 버튼 면 ·
+ * 2026-09-21 사용자 지시: sh-messenger·remote-assist 같은 **클래식** UI/UX. 계약은 루트 DESIGN.md (sh-classic 0.1.3).
+ * 토큰은 `styles/tokens.ts`(sh-design-system brand-compositor 값) 이고 이 파일은 MUI 부품을 그 토큰으로 다시 칠하기만 한다.
+ * 규칙: 반경 0 · 1px 테두리 · 맑은 고딕 12px · 24px 컨트롤 · 베벨 버튼 면 ·
  * 그림자는 팝오버/대화상자만 · 포커스는 안쪽 1px 점선.
  *
  * (이전 TailAdmin 계열 둥근 테마는 v1.3.2 까지 — ADR-0007 에 교체 사유)
@@ -98,7 +99,8 @@ export const theme = createTheme({
           '&:hover': { backgroundColor: color.canvas, borderColor: color.hoverEdge, color: color.text },
           '&:active': { background: surface.pressed, borderColor: chrome.toolbarEdge },
           '&.Mui-focusVisible': focusRing,
-          '&.Mui-disabled': { color: color.textDisabled }
+          // 두 색 아이콘은 색을 바꾸지 않고 흐리게만 (DESIGN.md §7)
+          '&.Mui-disabled': { color: color.textDisabled, '& svg': { opacity: 0.35 } }
         }
       }
     },
@@ -115,14 +117,15 @@ export const theme = createTheme({
           height: size.ctlMd,
           backgroundColor: color.input,
           '& .MuiOutlinedInput-notchedOutline': { borderColor: color.borderStrong, borderWidth: 1 },
-          '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: color.borderStrong },
+          '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: color.hoverEdge },
           '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: color.accent, borderWidth: 1 }
         },
         input: { padding: `0 ${space.sm}px` }
       }
     },
     MuiSelect: {
-      defaultProps: { size: 'small' },
+      // 콤보 화살표 = 7x4 픽셀 삼각형 (DESIGN.md §4.5)
+      defaultProps: { size: 'small', IconComponent: Glyph.caretDown },
       styleOverrides: {
         select: {
           fontSize: font.md,
@@ -132,7 +135,7 @@ export const theme = createTheme({
           display: 'flex',
           alignItems: 'center'
         },
-        icon: { fontSize: size.icon, right: 2, color: color.textSecondary }
+        icon: { right: 2, color: color.textSecondary }
       }
     },
     MuiMenu: {
@@ -179,12 +182,17 @@ export const theme = createTheme({
     },
     // 덮개는 대화상자에만 — 메뉴·팝오버의 투명 백드롭까지 어두워지지 않게
     MuiBackdrop: { styleOverrides: { root: { '&:not(.MuiBackdrop-invisible)': { backgroundColor: color.scrim } } } },
+    // 제목 띠 28px · 13px 굵게 (DESIGN.md §4.9)
     MuiDialogTitle: {
       styleOverrides: {
         root: {
-          fontSize: font.xl,
+          fontSize: font.lg,
           fontWeight: font.bold,
-          padding: `${space.base}px ${space.lg}px`,
+          lineHeight: font.lhTight,
+          height: size.dialogTitle,
+          display: 'flex',
+          alignItems: 'center',
+          padding: `0 ${space.lg}px`,
           background: surface.chrome,
           borderBottom: `1px solid ${chrome.frame}`,
           cursor: 'move',

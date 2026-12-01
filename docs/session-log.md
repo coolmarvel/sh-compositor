@@ -1,7 +1,7 @@
 ---
 title: 세션 로그
 created: 2026-09-21
-updated: 2026-11-27
+updated: 2026-12-01
 domain: development
 ---
 
@@ -11,6 +11,28 @@ domain: development
 (커밋/푸시는 사용자가 직접·성긴 단위 — git history 를 이력 SSOT 로 삼지 않는다.)
 
 블록 형식: `## YYYY-MM-DD — 제목` 아래에 **요청/피드백 → 수정 → 검증 → 다음** 순서로 간결하게.
+
+## 2026-12-01 - sh-design-system 0.1.3 적용: 회색 크롬·맑은 고딕·두 색 아이콘 (v1.2.3)
+
+- **요청**: sh-design-system 을 쓰는 모든 앱에 0.1.3 계약을 적용(토큰 0.1.3, 회색 기본 크롬, 맑은 고딕 12px·10px 미만 금지·정수 px, 데스크톱 두 색 평면 아이콘 §7).
+  깨지거나 맞지 않는 곳은 앱에 맞게 고치고, 검증 뒤 커밋·푸시·인스톨러 전달까지 에이전트가 한다(사용자 지시).
+- **토큰**: `sh-ds init --platform css,js --theme brand-compositor` 결과(`design-tokens/`, `sh-ds.json`, `.claude/data/references/sh-classic/DESIGN.md`)를 저장소에 넣고
+  `styles/tokens.ts` 가 `design-tokens/js/tokens.js` 를 import 해 앱 이름으로 묶게 바꿨다(값 복사 없음, ADR-0008). 강조 `#3b74f2` → `#336ef1`, danger-subtle·link·grid·
+  accent-subtle-hover·success-subtle 추가, 아이콘 팔레트 26색 `icon.*`, `size.tab/dialogTitle/scrollbar/iconLarge` 등. UI 글꼴 = 맑은 고딕(돋움 삭제), 자르기 크기 표시 `11px Dotum` → 토큰.
+- **스킨**: `skins.ts` 를 디자인 시스템 스킨 테마(`dist/skin-*`) 값으로 다시 만들고(`toolbarHairline`·`tabDivider` 추가, 기존 14값은 그대로 일치) 기본을 회색으로.
+  옛 버전은 시작할 때마다 기본 파랑을 `sc.skin` 에 저장했으므로, 메뉴에서 고른 표시(`sc.skin.chosen`) 없는 `blue` 는 기본값으로 보고 회색을 쓴다. 스킨 메뉴는 `chooseSkin`.
+- **부품**: 탭 3종(문서·패널·대화상자) 높이 24 고정·보통 굵기·비활성 상태 줄 면, 문서 탭 닫기 15×15 가는 ✕ + hover danger. 구분선 1px 단선(흰 하이라이트 삭제, 도구 레일 묶음 선 포함).
+  스크롤바 12, 대화상자 제목 28·13px, 입력 hover 테두리 hover-edge, 체크박스·라디오 = 흰 상자 + 글자색 체크(`base.css`, `accentColor` 삭제), 콤보 화살표 7×4 픽셀.
+  눈금자·눈금자 모서리·내비게이터 체커·문자 편집 테두리의 hex 리터럴 → 토큰. 타이틀바 창 버튼 hover = toolbar-face.
+- **아이콘**: `@mui/icons-material` 51종을 전부 걷어내고 `components/icons.tsx` 에 직접 그렸다 - 두 색 `Ico.*`(16 격자, x.5 윤곽, `icon.*` 팔레트만) 70여 개 + 단색 픽셀 `Glyph.*`
+  (메뉴 체크·▾·▸·✕·↳·⇅·내려받기). 버튼 sx 의 `& svg` 색·17/18px 크기를 지우고 비활성은 `opacity 0.35`(`disabledIconSx`, MuiIconButton). 파일 변환기와 같은 파일.
+- **문구**: 도움말 MCP 순서 문장의 →, 그라데이션 "전경색 → 투명", 문서 없을 때 배율 '—' 를 쉼표·글자·하이픈으로.
+- **검사**: `test/design-system.test.ts` 8건(생성 파일과 값 일치, 회색 기본·옛 파랑 이전, 스킨 키, 맑은 고딕·돋움 없음, 10px 이상 정수, icons.tsx hex 리터럴 없음, MUI 아이콘 import 없음).
+- 문서: 루트 `DESIGN.md` 를 0.1.3 기준으로 다시 씀, ADR-0008, CLAUDE.md 디자인 절·코드 지도, brief. `.prettierignore` 에 sh-ds 생성 파일.
+- 버전 1.2.2 → **1.2.3** (PATCH).
+- **검증**: `npm run typecheck` 통과 · `npm test` **116 통과**(+8) · `npm run build` · Electron E2E `npm run e2e` **134/135**(K2 "분석 중 화면 멈춤" 1239ms 하나 실패 - 다른 에이전트 7개가 돌던 부하 load 33 에서의 시간 측정,
+  같은 빌드로 K 묶음만 다시 돌려 **7/7**) · 웹 `build:web` + `e2e:web` **17/17** · 서버·MCP 는 안 건드려 미실행 · 남은 Electron 프로세스 없음.
+  `test/e2e/shots.mjs` 로 본 화면·메뉴 스크린샷 확인(회색 크롬, 두 색 아이콘, 탭). `format:check` 는 이번에 안 건드린 6개 파일(HelpDialog·e2e 등)이 원래부터 걸린다.
 
 ## 2026-11-27 — exe 파일 설명을 SH Compositor 로 (v1.2.2)
 

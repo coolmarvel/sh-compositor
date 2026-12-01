@@ -275,7 +275,7 @@ const PAGES: Record<TabKey, Section[]> = {
         [
           '작업 순서',
           [
-            '문서 만들기 또는 파일 올려 가져오기 → layer_list 로 레이어 ID 확인 → 편집 도구 → export 로 결과 받기.',
+            '문서 만들기 또는 파일 올려 가져오기, layer_list 로 레이어 ID 확인, 편집 도구, export 로 결과 받기 순서입니다.',
             '모든 변경 도구는 docId, expectedRevision, operationId 를 받습니다.',
             'expectedRevision 이 다르면 REVISION_CONFLICT 로 거절되니 document_get 으로 다시 읽습니다.'
           ]

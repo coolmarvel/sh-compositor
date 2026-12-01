@@ -10,6 +10,7 @@ import { cropDoc, getLayer, updateLayer, insertLayer, makeLayer, identityTransfo
 import { guideSnapTargets } from '../editor/guides'
 import { renderShape, shapePad } from '../editor/shape'
 import type { ToolHandler, ToolCtx, PointerInfo, Pt } from './types'
+import { font } from '../styles/tokens'
 
 type R = { x: number; y: number; w: number; h: number }
 
@@ -169,7 +170,7 @@ export const cropTool: ToolHandler = {
     g.fillStyle = '#fff'
     for (const [x, y] of cropHandlePts(a, b)) g.fillRect(x - 4, y - 4, 8, 8)
     g.fillStyle = '#000'
-    g.font = '11px Dotum, sans-serif'
+    g.font = `${font.xs}px ${font.sans}`
     g.fillText(`${crop.w} × ${crop.h}`, a.x + 4, a.y - 6)
     g.restore()
   },

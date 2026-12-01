@@ -103,7 +103,7 @@ export function Row({ label, children, labelWidth = 72 }: { label: string; child
 export function Check({ label, checked, onChange, disabled }: { label: string; checked: boolean; onChange: (v: boolean) => void; disabled?: boolean }): JSX.Element {
   return (
     <Box component="label" sx={{ display: 'inline-flex', alignItems: 'center', gap: `${space.sm}px`, color: disabled ? color.textDisabled : color.text }}>
-      <input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} style={{ width: 13, height: 13, margin: 0, accentColor: color.accent }} />
+      <input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} style={{ width: 13, height: 13, margin: 0 }} />
       {label}
     </Box>
   )

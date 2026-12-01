@@ -3,9 +3,12 @@ import Box from '@mui/material/Box'
 import ButtonBase from '@mui/material/ButtonBase'
 import { ui } from '../../theme'
 
-const { color, chrome, space, font, surface } = ui
+const { color, chrome, size, space, font, surface } = ui
 
-/** 패널 묶음 — 위에 탭(포토샵 패널 그룹처럼), 아래에 고른 패널. 고른 탭은 기억한다 */
+/**
+ * 패널 묶음 — 위에 탭(포토샵 패널 그룹처럼), 아래에 고른 패널. 고른 탭은 기억한다.
+ * 탭은 높이 24 고정, 선택해도 굵기가 그대로이고 면·글자 색만 바뀐다 (DESIGN.md §4.4).
+ */
 export default function PanelTabs({ id, tabs }: { id: string; tabs: { key: string; label: string; render: () => JSX.Element }[] }): JSX.Element {
   const storeKey = `sc.panel.${id}`
   const [cur, setCur] = useState<string>(() => {
@@ -30,7 +33,8 @@ export default function PanelTabs({ id, tabs }: { id: string; tabs: { key: strin
       <Box
         role="tablist"
         sx={{
-          height: 22,
+          // 위 테두리 1 + 틈 2 + 탭 24 - 본문과 겹치는 1 + 아래 테두리 1
+          height: size.tab + 3,
           flexShrink: 0,
           display: 'flex',
           alignItems: 'flex-end',
@@ -52,16 +56,18 @@ export default function PanelTabs({ id, tabs }: { id: string; tabs: { key: strin
             aria-selected={t.key === active.key}
             onClick={() => pick(t.key)}
             sx={{
-              height: t.key === active.key ? 21 : 19,
+              height: size.tab,
               px: `${space.md}px`,
               flexShrink: 0,
-              mb: t.key === active.key ? '-1px' : 0,
+              mb: '-1px',
               fontSize: font.md,
-              fontWeight: t.key === active.key ? font.bold : font.regular,
+              fontWeight: font.regular,
               border: `1px solid ${chrome.frame}`,
-              borderBottom: t.key === active.key ? `1px solid ${color.canvas}` : `1px solid ${chrome.frame}`,
-              background: t.key === active.key ? color.canvas : 'transparent',
-              whiteSpace: 'nowrap'
+              borderBottomColor: t.key === active.key ? color.canvas : chrome.frame,
+              background: t.key === active.key ? color.canvas : surface.status,
+              color: t.key === active.key ? color.text : color.textSecondary,
+              whiteSpace: 'nowrap',
+              ...(t.key === active.key ? null : { '&:hover': { borderTopColor: color.hoverEdge, borderLeftColor: color.hoverEdge, borderRightColor: color.hoverEdge } })
             }}
           >
             {t.label}

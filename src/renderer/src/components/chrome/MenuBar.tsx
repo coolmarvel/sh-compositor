@@ -4,11 +4,10 @@ import ButtonBase from '@mui/material/ButtonBase'
 import Menu from '@mui/material/Menu'
 import MenuItem from '@mui/material/MenuItem'
 import Divider from '@mui/material/Divider'
-import CheckRounded from '@mui/icons-material/CheckRounded'
-import ArrowRightRounded from '@mui/icons-material/ArrowRightRounded'
 import Popper from '@mui/material/Popper'
 import Paper from '@mui/material/Paper'
 import { ui } from '../../theme'
+import { Glyph } from '../icons'
 
 const { color, chrome, size, space, font, surface } = ui
 
@@ -177,14 +176,14 @@ export default function MenuBar({ menus }: { menus: MenuDef[] }): JSX.Element {
 function Row({ it }: { it: Exclude<MenuEntry, 'sep'> }): JSX.Element {
   return (
     <>
-      <Box sx={{ width: size.icon, display: 'flex', justifyContent: 'center' }}>{it.checked && <CheckRounded sx={{ fontSize: 14 }} />}</Box>
+      <Box sx={{ width: size.icon, display: 'flex', justifyContent: 'center' }}>{it.checked && <Glyph.check />}</Box>
       <Box sx={{ flex: 1, whiteSpace: 'nowrap' }}>{it.label}</Box>
       {it.shortcut && (
         <Box component="span" sx={{ fontSize: font.xs, opacity: 0.75, pl: `${space.xl}px`, whiteSpace: 'nowrap' }}>
           {it.shortcut}
         </Box>
       )}
-      {it.submenu && <ArrowRightRounded sx={{ fontSize: 18, mr: '-4px', color: color.textSecondary }} />}
+      {it.submenu && <Glyph.caretRight style={{ marginRight: -4, color: color.textSecondary }} />}
     </>
   )
 }

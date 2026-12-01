@@ -1,0 +1,9 @@
+{
+  "reference": "sh-classic",
+  "version": "0.1.3",
+  "theme": "brand-compositor",
+  "platforms": [
+    "css",
+    "js"
+  ]
+}

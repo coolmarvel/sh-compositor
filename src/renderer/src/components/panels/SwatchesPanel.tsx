@@ -2,9 +2,9 @@ import { useState } from 'react'
 import Box from '@mui/material/Box'
 import Tooltip from '@mui/material/Tooltip'
 import ButtonBase from '@mui/material/ButtonBase'
-import AddRounded from '@mui/icons-material/AddRounded'
 import { editor, useEditor } from '../../editor/store'
 import { ui } from '../../theme'
+import { Glyph } from '../icons'
 
 const { color, space, font } = ui
 
@@ -83,9 +83,9 @@ export default function SwatchesPanel(): JSX.Element {
           <ButtonBase
             aria-label="견본 더하기"
             onClick={() => !mine.includes(hex(fg)) && save([...mine, hex(fg)])}
-            sx={{ width: 16, height: 16, border: `1px dashed ${color.borderStrong}`, '& svg': { fontSize: 13 } }}
+            sx={{ width: 16, height: 16, border: `1px dashed ${color.borderStrong}`, color: color.textSecondary, '&:hover': { borderColor: color.hoverEdge, color: color.text } }}
           >
-            <AddRounded />
+            <Glyph.plus />
           </ButtonBase>
         </Tooltip>
       ])}

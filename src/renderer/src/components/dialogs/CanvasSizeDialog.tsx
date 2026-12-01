@@ -79,7 +79,7 @@ export default function CanvasSizeDialog({
       <GroupBox title="방식">
         {MODES.map((m) => (
           <Box key={m.key} component="label" sx={{ display: 'flex', alignItems: 'center', gap: `${space.sm}px` }}>
-            <input type="radio" name="canvas-mode" checked={o.mode === m.key} onChange={() => setMode(m.key)} style={{ margin: 0, accentColor: color.accent }} />
+            <input type="radio" name="canvas-mode" checked={o.mode === m.key} onChange={() => setMode(m.key)} style={{ margin: 0 }} />
             <Box component="b" sx={{ width: 64, flexShrink: 0 }}>
               {m.label}
             </Box>
@@ -152,7 +152,7 @@ export default function CanvasSizeDialog({
                 name="canvas-fill"
                 checked={current === m.key}
                 onChange={() => setO({ ...o, background: m.key === 'transparent' ? null : m.key === 'content' ? CONTENT_FILL : '#ffffff' })}
-                style={{ margin: 0, accentColor: color.accent }}
+                style={{ margin: 0 }}
               />
               <Box component="b" sx={{ width: 56, flexShrink: 0, whiteSpace: 'nowrap' }}>
                 {m.label}

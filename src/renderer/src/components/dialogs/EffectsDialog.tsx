@@ -182,7 +182,7 @@ export default function EffectsDialog({ value, onChange, onClose }: { value: Lay
                     ] as const
                   ).map(([k, label]) => (
                     <Box key={k} component="label" sx={{ display: 'flex', alignItems: 'center', gap: '4px', mr: '10px', fontSize: font.md }}>
-                      <input type="radio" name="bevel-style" checked={b.style === k} onChange={() => set({ style: k })} style={{ margin: 0, accentColor: color.accent }} />
+                      <input type="radio" name="bevel-style" checked={b.style === k} onChange={() => set({ style: k })} style={{ margin: 0 }} />
                       {label}
                     </Box>
                   ))}

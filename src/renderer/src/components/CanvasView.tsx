@@ -19,7 +19,7 @@ import { guidesOf, hitGuide, addGuide, moveGuide, removeGuide, type Axis } from 
 import { setCursor as setCursorInfo } from '../editor/cursor'
 import { ui } from '../theme'
 
-const { color } = ui
+const { color, chrome } = ui
 const hex = (h: string): [number, number, number] => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255]
 
 /** Ctrl 에 제 뜻이 있는 도구 — 이 도구들에선 Ctrl+끌기가 임시 이동이 아니다 */
@@ -454,7 +454,7 @@ export default function CanvasView(): JSX.Element {
     >
       {showRulers && (
         <>
-          <Box sx={{ bgcolor: '#f1f2f4', borderRight: '1px solid #b5b9c2', borderBottom: '1px solid #b5b9c2' }} />
+          <Box sx={{ bgcolor: color.sunken, borderRight: `1px solid ${chrome.frame}`, borderBottom: `1px solid ${chrome.frame}` }} />
           <Ruler axis="top" onStart={(a, e) => startGuideDrag(a, -1, e)} />
           <Ruler axis="left" onStart={(a, e) => startGuideDrag(a, -1, e)} />
         </>
@@ -535,7 +535,7 @@ export default function CanvasView(): JSX.Element {
               writingMode: draft.data.vertical ? 'vertical-rl' : 'horizontal-tb',
               letterSpacing: `${(draft.data.tracking / 1000) * draft.data.size * v.zoom}px`,
               background: 'rgba(255,255,255,0.08)',
-              border: '1px dashed #2a8dd4',
+              border: `1px dashed ${color.hoverEdge}`,
               outline: 'none',
               resize: 'both',
               overflow: 'hidden',

@@ -1,13 +1,17 @@
 import Box from '@mui/material/Box'
 import ButtonBase from '@mui/material/ButtonBase'
-import CloseRounded from '@mui/icons-material/CloseRounded'
 import { editor, useEditor } from '../editor/store'
 import { requestCloseTab } from '../editor/actions'
 import { ui } from '../theme'
+import { Glyph } from './icons'
 
-const { color, chrome, space, font, surface } = ui
+const { color, chrome, size, space, font, surface } = ui
 
-/** 문서 탭 — Compositor `ProjectWorkspace` 탭. 가운데 클릭 = 닫기, ● = 저장 안 함 */
+/**
+ * 문서 탭 — Compositor `ProjectWorkspace` 탭. 가운데 클릭 = 닫기, ● = 저장 안 함.
+ * DESIGN.md §4.4: 높이 24 고정, 선택해도 크기·굵기가 그대로이고 면·글자 색만 바뀐다. 활성 = 흰 면(아래선 없이 본문과 이어짐),
+ * 비활성 = 상태 줄 면 + 보조 글자색. 닫기 15×15 가는 ✕, hover 시 빨간 면 + 흰 ✕.
+ */
 export default function TabStrip(): JSX.Element | null {
   const tabs = useEditor((s) => s.tabs)
   const active = useEditor((s) => s.activeTabId)
@@ -17,7 +21,7 @@ export default function TabStrip(): JSX.Element | null {
       role="tablist"
       aria-label="문서"
       sx={{
-        height: 24,
+        height: size.tab + 2,
         flexShrink: 0,
         display: 'flex',
         alignItems: 'flex-end',
@@ -47,7 +51,7 @@ export default function TabStrip(): JSX.Element | null {
             }}
             onClick={() => editor.switchTab(t.id)}
             sx={{
-              height: on ? 22 : 20,
+              height: size.tab,
               display: 'flex',
               alignItems: 'center',
               gap: `${space.sm}px`,
@@ -57,10 +61,12 @@ export default function TabStrip(): JSX.Element | null {
               flexShrink: 0,
               cursor: 'default',
               border: `1px solid ${chrome.frame}`,
-              borderBottom: 'none',
-              mb: on ? '-1px' : 0,
-              background: on ? color.canvas : surface.toolbar,
-              fontWeight: on ? font.bold : font.regular
+              borderBottomColor: on ? color.canvas : chrome.frame,
+              mb: '-1px',
+              background: on ? color.canvas : surface.status,
+              color: on ? color.text : color.textSecondary,
+              fontWeight: font.regular,
+              ...(on ? null : { '&:hover': { borderTopColor: color.hoverEdge, borderLeftColor: color.hoverEdge, borderRightColor: color.hoverEdge } })
             }}
           >
             <Box component="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -73,9 +79,9 @@ export default function TabStrip(): JSX.Element | null {
                 e.stopPropagation()
                 requestCloseTab(t.id)
               }}
-              sx={{ width: 16, height: 16, '& svg': { fontSize: 13, color: color.textSecondary }, '&:hover': { bgcolor: color.hover, outline: `1px solid ${color.hoverEdge}` } }}
+              sx={{ width: 15, height: 15, flexShrink: 0, color: color.textSecondary, '&:hover': { bgcolor: color.danger, color: color.textOnAccent } }}
             >
-              <CloseRounded />
+              <Glyph.close />
             </ButtonBase>
           </Box>
         )

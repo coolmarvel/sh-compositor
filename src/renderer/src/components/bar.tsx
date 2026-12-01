@@ -4,15 +4,19 @@ import Tooltip from '@mui/material/Tooltip'
 import Popover from '@mui/material/Popover'
 import Slider from '@mui/material/Slider'
 import ButtonBase from '@mui/material/ButtonBase'
-import ArrowDropDownRounded from '@mui/icons-material/ArrowDropDownRounded'
 import { ui } from '../theme'
+import { Glyph } from './icons'
 
 /**
  * 툴바·옵션 바 공용 부품 — 클래식 문법(v1.4.0~, sh-messenger·remote-assist 계열).
  * 직각 · 1px 테두리 · 24px 컨트롤 · 12px 라벨 · 베벨 면. 그룹은 "라벨: 컨트롤" 텍스트 문법,
- * 그룹 사이는 음각 세로 구분선. 색·크기는 전부 tokens.ts.
+ * 그룹 사이는 1px 세로 구분선. 색·크기는 전부 tokens.ts. 아이콘은 두 색 그림(icons.tsx)이라 버튼이 색을 바꾸지 않고,
+ * 비활성은 불투명도 0.35 로만 흐리게 한다 (DESIGN.md §7).
  */
 const { color, chrome, size, space, font, surface } = ui
+
+/** 비활성 아이콘 — 색은 그대로, 불투명도만 (DESIGN.md §7) */
+export const disabledIconSx = { '& svg': { opacity: 0.35 } } as const
 
 /** 통일된 컨트롤 높이 */
 export const CTL_H = size.ctlMd
@@ -38,7 +42,7 @@ export const bevelSx = {
   '&:hover': { background: surface.bevelHover, borderColor: color.hoverEdge },
   '&:active': { background: surface.bevelPressed },
   '&.Mui-focusVisible': { outline: `1px dotted ${color.text}`, outlineOffset: '-3px' },
-  '&.Mui-disabled': { color: color.textDisabled, borderColor: color.border, background: color.sunken }
+  '&.Mui-disabled': { color: color.textDisabled, borderColor: color.border, background: color.sunken, ...disabledIconSx }
 } as const
 
 /** 켜진(눌린) 상태 — DEXT5 pressed 면 + edge 테두리 (sh-web-editor: 굵게 켜짐·열린 드롭다운) */
@@ -65,9 +69,9 @@ export function Group({ label, tooltip, children }: { label?: string; tooltip?: 
   )
 }
 
-/** 음각 세로 구분선 (진한 선 + 흰 선) */
+/** 세로 구분선 — 1px 단선, 높이 18, 좌우 4 (흰 하이라이트 없음, DESIGN.md §4.2) */
 export function GDivider(): JSX.Element {
-  return <Box aria-hidden sx={{ width: '2px', height: 18, flexShrink: 0, mx: `${space.xs}px`, borderLeft: `1px solid ${chrome.separator}`, borderRight: `1px solid ${color.canvas}` }} />
+  return <Box aria-hidden sx={{ width: '1px', height: 18, flexShrink: 0, mx: `${space.sm}px`, bgcolor: chrome.separator }} />
 }
 
 /** 바 안에서 쓰는 소형 인풋 (텍스트/숫자) */
@@ -153,7 +157,7 @@ export function PaletteControl({ value, onChange, title, label }: { value: strin
       <Tooltip title={title}>
         <ButtonBase onClick={(e) => setAnchor(e.currentTarget)} sx={bevelSx}>
           <Box sx={{ width: 14, height: 14, bgcolor: value, border: `1px solid ${color.borderStrong}` }} />
-          <ArrowDropDownRounded sx={{ fontSize: size.icon, color: color.textSecondary }} />
+          <Glyph.caretDown style={{ color: color.textSecondary }} />
         </ButtonBase>
       </Tooltip>
       <Popover open={!!anchor} anchorEl={anchor} onClose={() => setAnchor(null)} anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}>
@@ -180,12 +184,7 @@ export function ToggleChip({ icon, label, tooltip, on, onClick, disabled }: { ic
   return (
     <Tooltip title={tooltip}>
       <span>
-        <ButtonBase
-          onClick={onClick}
-          disabled={disabled}
-          aria-pressed={on}
-          sx={{ ...bevelSx, px: `${space.base}px`, gap: `${space.sm}px`, flexShrink: 0, '& svg': { fontSize: size.icon }, ...(on ? pressedSx : null) }}
-        >
+        <ButtonBase onClick={onClick} disabled={disabled} aria-pressed={on} sx={{ ...bevelSx, px: `${space.base}px`, gap: `${space.sm}px`, flexShrink: 0, ...(on ? pressedSx : null) }}>
           {icon}
           <Box component="span" sx={{ fontWeight: font.semibold, whiteSpace: 'nowrap' }}>
             {label}
@@ -200,12 +199,7 @@ export function ToggleChip({ icon, label, tooltip, on, onClick, disabled }: { ic
 export function IconToggle({ icon, tooltip, on, onClick }: { icon: JSX.Element; tooltip: string; on: boolean; onClick: () => void }): JSX.Element {
   return (
     <Tooltip title={tooltip}>
-      <ButtonBase
-        onClick={onClick}
-        aria-pressed={on}
-        aria-label={tooltip}
-        sx={{ ...bevelSx, width: CTL_H, px: 0, justifyContent: 'center', '& svg': { fontSize: size.icon }, ...(on ? pressedSx : null) }}
-      >
+      <ButtonBase onClick={onClick} aria-pressed={on} aria-label={tooltip} sx={{ ...bevelSx, width: CTL_H, px: 0, justifyContent: 'center', ...(on ? pressedSx : null) }}>
         {icon}
       </ButtonBase>
     </Tooltip>
@@ -217,7 +211,7 @@ export function IconBevel({ icon, tooltip, onClick, disabled }: { icon: JSX.Elem
   return (
     <Tooltip title={tooltip}>
       <span>
-        <ButtonBase onClick={onClick} disabled={disabled} aria-label={tooltip} sx={{ ...bevelSx, width: CTL_H, px: 0, justifyContent: 'center', '& svg': { fontSize: size.icon } }}>
+        <ButtonBase onClick={onClick} disabled={disabled} aria-label={tooltip} sx={{ ...bevelSx, width: CTL_H, px: 0, justifyContent: 'center' }}>
           {icon}
         </ButtonBase>
       </span>
@@ -253,7 +247,7 @@ export function SliderControl({
           <Box component="span" className="tnum" sx={{ whiteSpace: 'nowrap' }}>
             {format(value)}
           </Box>
-          <ArrowDropDownRounded sx={{ fontSize: size.icon, color: color.textSecondary }} />
+          <Glyph.caretDown style={{ color: color.textSecondary }} />
         </ButtonBase>
       </Tooltip>
       <Popover open={!!anchor} anchorEl={anchor} onClose={() => setAnchor(null)} anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}>
@@ -268,7 +262,7 @@ export function SliderControl({
   )
 }
 
-/** 툴바 버튼 — 테두리 없는 평면, 호버에 1px accent 테두리 + 흰 면 (sh-web-editor 도구 버튼 문법) */
+/** 툴바 버튼 — 테두리 없는 평면, 호버에 1px hover-edge 테두리 + 흰 면, 켜짐 = 눌린 면 (DESIGN.md §4.2) */
 export function ToolButton({
   icon,
   label,
@@ -301,12 +295,11 @@ export function ToolButton({
             color: color.text,
             fontSize: font.md,
             flexShrink: 0,
-            '& svg': { fontSize: size.icon, color: color.textSecondary },
             '&:hover': { bgcolor: color.canvas, borderColor: color.hoverEdge },
             '&:active': { background: surface.pressed, borderColor: chrome.toolbarEdge },
             '&.Mui-focusVisible': { outline: `1px dotted ${color.text}`, outlineOffset: '-3px' },
-            '&.Mui-disabled': { color: color.textDisabled, '& svg': { color: color.textDisabled } },
-            ...(active ? { ...pressedSx, '& svg': { color: color.accentPressed } } : null)
+            '&.Mui-disabled': { color: color.textDisabled, ...disabledIconSx },
+            ...(active ? pressedSx : null)
           }}
         >
           {icon}

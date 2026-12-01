@@ -2,13 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import Box from '@mui/material/Box'
 import Slider from '@mui/material/Slider'
 import ButtonBase from '@mui/material/ButtonBase'
-import ZoomInRounded from '@mui/icons-material/ZoomInRounded'
-import ZoomOutRounded from '@mui/icons-material/ZoomOutRounded'
 import { editor, useEditor, useDoc } from '../../editor/store'
 import { docThumbnail, runCommand } from '../../editor/commands'
 import { ui } from '../../theme'
+import { Ico } from '../icons'
 
 const { color, space } = ui
+
+/** 작은 아이콘 버튼 — hover 흰 면 + hover-edge */
+const zoomBtnSx = { width: 22, height: 22, border: '1px solid transparent', '&:hover': { bgcolor: color.canvas, borderColor: color.hoverEdge } } as const
 
 /**
  * 내비게이터 — 문서 축소본 위에 지금 보고 있는 영역(빨간 상자). 상자를 끌면 화면이 따라가고, 아래 막대로 배율을 바꾼다
@@ -65,7 +67,7 @@ export default function NavigatorPanel(): JSX.Element {
     const H = doc.height * fit
     for (let y = 0; y < H; y += 6)
       for (let x = 0; x < W; x += 6) {
-        g.fillStyle = ((x + y) / 6) % 2 ? '#3a3d45' : '#2a2c32'
+        g.fillStyle = ((x + y) / 6) % 2 ? color.checkerA : color.checkerB
         g.fillRect(ox + x, oy + y, Math.min(6, W - x), Math.min(6, H - y))
       }
     if (thumb) {
@@ -81,7 +83,7 @@ export default function NavigatorPanel(): JSX.Element {
       const y = oy + (-view.panY / view.zoom) * fit
       const w = (view.cw / view.zoom) * fit
       const h = (view.ch / view.zoom) * fit
-      g.strokeStyle = '#e03131'
+      g.strokeStyle = color.danger
       g.lineWidth = 2
       g.strokeRect(Math.round(x) + 1, Math.round(y) + 1, Math.round(w) - 2, Math.round(h) - 2)
     }
@@ -122,12 +124,12 @@ export default function NavigatorPanel(): JSX.Element {
         <Box component="span" className="tnum" sx={{ width: 44, textAlign: 'right' }}>
           {Math.round(zoom * 1000) / 10}%
         </Box>
-        <ButtonBase aria-label="축소" onClick={() => runCommand('zoomOut')} sx={{ '& svg': { fontSize: 16 } }}>
-          <ZoomOutRounded />
+        <ButtonBase aria-label="축소" onClick={() => runCommand('zoomOut')} sx={zoomBtnSx}>
+          <Ico.zoomOut />
         </ButtonBase>
         <Slider size="small" aria-label="배율" min={toSlider(0.02)} max={toSlider(32)} step={0.01} value={toSlider(zoom)} onChange={(_, v) => zoomTo(Math.pow(2, v as number))} sx={{ flex: 1 }} />
-        <ButtonBase aria-label="확대" onClick={() => runCommand('zoomIn')} sx={{ '& svg': { fontSize: 16 } }}>
-          <ZoomInRounded />
+        <ButtonBase aria-label="확대" onClick={() => runCommand('zoomIn')} sx={zoomBtnSx}>
+          <Ico.zoomIn />
         </ButtonBase>
       </Box>
     </Box>

@@ -37,7 +37,7 @@ export function Ruler({ axis, onStart }: { axis: 'top' | 'left'; onStart: (axis:
     const g = cv.getContext('2d')!
     g.setTransform(dpr, 0, 0, dpr, 0, 0)
     g.clearRect(0, 0, w, h)
-    g.fillStyle = getComputedStyle(cv).getPropertyValue('--ruler-bg') || '#f1f2f4'
+    g.fillStyle = color.sunken
     g.fillRect(0, 0, w, h)
     if (!view) return
     const top = axis === 'top'
@@ -47,8 +47,8 @@ export function Ruler({ axis, onStart }: { axis: 'top' | 'left'; onStart: (axis:
     const minor = st / (String(st)[0] === '5' ? 5 : 10)
     const from = Math.floor(-pan / view.zoom / minor) * minor
     const to = (len - pan) / view.zoom
-    g.strokeStyle = '#8a919e'
-    g.fillStyle = '#5c6370'
+    g.strokeStyle = color.borderStrong
+    g.fillStyle = color.textSecondary
     g.font = `10px ${getComputedStyle(document.body).fontFamily}`
     g.lineWidth = 1
     g.beginPath()
@@ -79,7 +79,8 @@ export function Ruler({ axis, onStart }: { axis: 'top' | 'left'; onStart: (axis:
     }
     g.stroke()
     // 경계선
-    g.strokeStyle = '#b5b9c2'
+    // 스킨을 따르는 패널 테두리색 (CSS 변수를 캔버스 색으로 풀어 쓴다)
+    g.strokeStyle = getComputedStyle(cv).getPropertyValue('--k-frame').trim() || color.borderStrong
     g.beginPath()
     if (top) {
       g.moveTo(0, RULER - 0.5)

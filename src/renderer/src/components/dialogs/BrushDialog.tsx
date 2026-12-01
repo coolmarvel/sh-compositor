@@ -7,7 +7,7 @@ import { StrokeCoverage, applyStroke, bytesToBase64, DEFAULT_TIP, type BrushSett
 import { ClassicDialog, GroupBox, Row, Check, SliderRow, Lines } from './parts'
 import { ui } from '../../theme'
 
-const { color, font, chrome } = ui
+const { font, chrome } = ui
 const TIP_MAX = 256
 
 /** 그림 → 팁 알파 (알파가 있으면 알파, 아니면 어두울수록 진하게). 긴 변 256px 까지 줄인다 */
@@ -117,7 +117,7 @@ export default function BrushDialog({ onClose }: { onClose: () => void }): JSX.E
             ] as const
           ).map(([k, label]) => (
             <Box key={k} component="label" sx={{ display: 'flex', alignItems: 'center', gap: '4px', mr: '10px', fontSize: font.md }}>
-              <input type="radio" name="tip-shape" checked={tip.shape === k} onChange={() => setTip({ shape: k })} style={{ margin: 0, accentColor: color.accent }} />
+              <input type="radio" name="tip-shape" checked={tip.shape === k} onChange={() => setTip({ shape: k })} style={{ margin: 0 }} />
               {label}
             </Box>
           ))}

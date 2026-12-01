@@ -1,53 +1,33 @@
 import Box from '@mui/material/Box'
 import ButtonBase from '@mui/material/ButtonBase'
 import Tooltip from '@mui/material/Tooltip'
-import OpenWithRounded from '@mui/icons-material/OpenWithRounded'
-import HighlightAltRounded from '@mui/icons-material/HighlightAltRounded'
-import GestureRounded from '@mui/icons-material/GestureRounded'
-import AutoFixNormalRounded from '@mui/icons-material/AutoFixNormalRounded'
-import CropRounded from '@mui/icons-material/CropRounded'
-import CenterFocusStrongOutlined from '@mui/icons-material/CenterFocusStrongOutlined'
-import BrushRounded from '@mui/icons-material/BrushRounded'
-import AutoFixOffRounded from '@mui/icons-material/AutoFixOffRounded'
-import HealingRounded from '@mui/icons-material/HealingRounded'
-import ContentCopyRounded from '@mui/icons-material/ContentCopyRounded'
-import WaterDropOutlined from '@mui/icons-material/WaterDropOutlined'
-import GradientRounded from '@mui/icons-material/GradientRounded'
-import TimelineRounded from '@mui/icons-material/TimelineRounded'
-import CategoryOutlined from '@mui/icons-material/CategoryOutlined'
-import TitleRounded from '@mui/icons-material/TitleRounded'
-import ColorizeRounded from '@mui/icons-material/ColorizeRounded'
-import PanToolOutlined from '@mui/icons-material/PanToolOutlined'
-import ZoomInRounded from '@mui/icons-material/ZoomInRounded'
-import SwapVertRounded from '@mui/icons-material/SwapVertRounded'
-import Brightness6Rounded from '@mui/icons-material/Brightness6Rounded'
-import AutoFixHighRounded from '@mui/icons-material/AutoFixHighRounded'
 import { editor, useEditor, type Tool } from '../editor/store'
 import { TOOLS } from '../tools'
 import { ui } from '../theme'
+import { Ico, Glyph } from './icons'
 
 const { color, chrome, space, surface } = ui
 
 const ICONS: Record<string, JSX.Element> = {
-  move: <OpenWithRounded />,
-  marquee: <HighlightAltRounded />,
-  lasso: <GestureRounded />,
-  wand: <AutoFixNormalRounded />,
-  objectSelect: <CenterFocusStrongOutlined />,
-  crop: <CropRounded />,
-  brush: <BrushRounded />,
-  spotHealing: <HealingRounded />,
-  aiEraser: <AutoFixHighRounded />,
-  cloneStamp: <ContentCopyRounded />,
-  blur: <WaterDropOutlined />,
-  dodge: <Brightness6Rounded />,
-  gradient: <GradientRounded />,
-  pen: <TimelineRounded />,
-  shape: <CategoryOutlined />,
-  type: <TitleRounded />,
-  eyedropper: <ColorizeRounded />,
-  hand: <PanToolOutlined />,
-  zoom: <ZoomInRounded />
+  move: <Ico.move />,
+  marquee: <Ico.marquee />,
+  lasso: <Ico.lasso />,
+  wand: <Ico.wand />,
+  objectSelect: <Ico.objectSelect />,
+  crop: <Ico.crop />,
+  brush: <Ico.brush />,
+  spotHealing: <Ico.spotHealing />,
+  aiEraser: <Ico.aiEraser />,
+  cloneStamp: <Ico.cloneStamp />,
+  blur: <Ico.blur />,
+  dodge: <Ico.dodge />,
+  gradient: <Ico.gradient />,
+  pen: <Ico.pen />,
+  shape: <Ico.shape />,
+  type: <Ico.type />,
+  eyedropper: <Ico.eyedropper />,
+  hand: <Ico.hand />,
+  zoom: <Ico.zoomIn />
 }
 
 /** 도구 사이의 구분 (Compositor 도구 레일의 묶음: 이동·선택 / 자르기 / 칠하기·리터칭 / 그리기 / 보기) */
@@ -82,7 +62,7 @@ export default function ToolRail(): JSX.Element {
     >
       {TOOLS.map((t) => (
         <Box key={t.key} sx={{ display: 'contents' }}>
-          {GROUP_BREAK.has(t.key) && <Box aria-hidden sx={{ width: 22, my: '3px', borderTop: `1px solid ${chrome.separator}`, borderBottom: `1px solid ${color.canvas}` }} />}
+          {GROUP_BREAK.has(t.key) && <Box aria-hidden sx={{ width: 22, height: '1px', flexShrink: 0, my: '3px', bgcolor: chrome.separator }} />}
           <Tooltip
             placement="right"
             title={
@@ -104,12 +84,11 @@ export default function ToolRail(): JSX.Element {
                 height: 26,
                 border: '1px solid transparent',
                 color: color.text,
-                '& svg': { fontSize: 17 },
                 '&:hover': { bgcolor: color.canvas, borderColor: color.hoverEdge },
                 ...(tool === t.key ? { background: surface.pressed, borderColor: chrome.toolbarEdge, boxShadow: `inset 1px 1px 0 ${chrome.pressed}` } : null)
               }}
             >
-              {t.key === 'brush' && brushMode === 'erase' ? <AutoFixOffRounded /> : ICONS[t.key]}
+              {t.key === 'brush' && brushMode === 'erase' ? <Ico.eraser /> : ICONS[t.key]}
             </ButtonBase>
           </Tooltip>
         </Box>
@@ -134,8 +113,8 @@ export default function ToolRail(): JSX.Element {
       </Box>
       <Box sx={{ display: 'flex', gap: '2px', mb: `${space.sm}px` }}>
         <Tooltip title="전경/배경 바꾸기 (X)" placement="right">
-          <ButtonBase aria-label="색 바꾸기" onClick={() => editor.set({ fg: bg, bg: fg })} sx={{ width: 14, height: 14, '& svg': { fontSize: 13 } }}>
-            <SwapVertRounded />
+          <ButtonBase aria-label="색 바꾸기" onClick={() => editor.set({ fg: bg, bg: fg })} sx={{ width: 14, height: 14, color: color.text }}>
+            <Glyph.swap />
           </ButtonBase>
         </Tooltip>
         <Tooltip title="기본 흑백 (D)" placement="right">

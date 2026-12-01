@@ -126,7 +126,7 @@ export default function NewCanvasDialog({
             ] as const
           ).map(([k, label]) => (
             <Box key={k} component="label" sx={{ display: 'flex', alignItems: 'center', gap: `${space.sm}px` }}>
-              <input type="radio" name="new-bg" checked={r.background === k} onChange={() => setR({ ...r, background: k })} style={{ margin: 0, accentColor: color.accent }} />
+              <input type="radio" name="new-bg" checked={r.background === k} onChange={() => setR({ ...r, background: k })} style={{ margin: 0 }} />
               {label}
             </Box>
           ))}

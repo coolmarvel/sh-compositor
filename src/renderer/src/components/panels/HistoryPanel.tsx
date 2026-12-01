@@ -2,11 +2,11 @@ import { useEffect, useMemo, useRef } from 'react'
 import Box from '@mui/material/Box'
 import ButtonBase from '@mui/material/ButtonBase'
 import Tooltip from '@mui/material/Tooltip'
-import PhotoCameraOutlined from '@mui/icons-material/PhotoCameraOutlined'
-import CloseRounded from '@mui/icons-material/CloseRounded'
 import { editor, useEditor } from '../../editor/store'
 import { historyBytes } from '@core/index'
 import { ui } from '../../theme'
+import { Ico, Glyph } from '../icons'
+import { disabledIconSx } from '../bar'
 
 const { color, chrome, space, font, surface } = ui
 
@@ -76,9 +76,9 @@ export default function HistoryPanel(): JSX.Element {
                   e.stopPropagation()
                   editor.removeSnapshot(s.id)
                 }}
-                sx={{ visibility: 'hidden', '& svg': { fontSize: 13, color: color.textSecondary } }}
+                sx={{ visibility: 'hidden', width: 15, height: 15, color: color.textSecondary, '&:hover': { bgcolor: color.danger, color: color.textOnAccent } }}
               >
-                <CloseRounded />
+                <Glyph.close />
               </ButtonBase>
             )
           )}
@@ -97,9 +97,15 @@ export default function HistoryPanel(): JSX.Element {
               aria-label="스냅샷 만들기"
               disabled={!tab}
               onClick={() => editor.addSnapshot()}
-              sx={{ width: 22, height: 20, '& svg': { fontSize: 16 }, '&:hover': { outline: `1px solid ${color.hoverEdge}` } }}
+              sx={{
+                width: 22,
+                height: 20,
+                border: '1px solid transparent',
+                '&:hover': { bgcolor: color.canvas, borderColor: color.hoverEdge },
+                '&.Mui-disabled': disabledIconSx
+              }}
             >
-              <PhotoCameraOutlined />
+              <Ico.camera />
             </ButtonBase>
           </span>
         </Tooltip>

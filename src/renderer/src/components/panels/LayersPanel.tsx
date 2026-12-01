@@ -6,31 +6,13 @@ import MenuItem from '@mui/material/MenuItem'
 import Menu from '@mui/material/Menu'
 import Divider from '@mui/material/Divider'
 import Tooltip from '@mui/material/Tooltip'
-import VisibilityOutlined from '@mui/icons-material/VisibilityOutlined'
-import VisibilityOffOutlined from '@mui/icons-material/VisibilityOffOutlined'
-import FolderOutlined from '@mui/icons-material/FolderOutlined'
-import ArrowRightRounded from '@mui/icons-material/ArrowRightRounded'
-import ArrowDropDownRounded from '@mui/icons-material/ArrowDropDownRounded'
-import TuneRounded from '@mui/icons-material/TuneRounded'
-import TitleRounded from '@mui/icons-material/TitleRounded'
-import SubdirectoryArrowRightRounded from '@mui/icons-material/SubdirectoryArrowRightRounded'
-import AddBoxOutlined from '@mui/icons-material/AddBoxOutlined'
-import DeleteOutlineRounded from '@mui/icons-material/DeleteOutlineRounded'
-import CreateNewFolderOutlined from '@mui/icons-material/CreateNewFolderOutlined'
-import ContrastRounded from '@mui/icons-material/ContrastRounded'
-import CropSquareRounded from '@mui/icons-material/CropSquareRounded'
-import AutoAwesomeOutlined from '@mui/icons-material/AutoAwesomeOutlined'
-import GridOnRounded from '@mui/icons-material/GridOnRounded'
-import BrushRounded from '@mui/icons-material/BrushRounded'
-import OpenWithRounded from '@mui/icons-material/OpenWithRounded'
-import LockRounded from '@mui/icons-material/LockRounded'
-import CategoryOutlined from '@mui/icons-material/CategoryOutlined'
 import { editor, useEditor, useDoc } from '../../editor/store'
 import * as A from '../../editor/actions'
 import { displayOrder, getLayer, updateLayer, setActive, moveLayerTo, setBlend, hasEffects, isEffectivelyVisible, BLEND_MODES, ADJUSTMENT_KINDS, type Layer } from '@core/index'
 import { thumbUrl } from './thumb'
-import { selectSx, IconToggle } from '../bar'
+import { selectSx, IconToggle, disabledIconSx } from '../bar'
 import { ui } from '../../theme'
+import { Ico, Glyph } from '../icons'
 
 const { color, chrome, space, font, surface } = ui
 
@@ -57,9 +39,8 @@ function FootButton({ icon, tooltip, onClick, disabled }: { icon: JSX.Element; t
             height: 22,
             border: '1px solid transparent',
             color: color.text,
-            '& svg': { fontSize: 16 },
             '&:hover': { bgcolor: color.canvas, borderColor: color.hoverEdge },
-            '&.Mui-disabled': { color: color.textDisabled }
+            '&.Mui-disabled': { color: color.textDisabled, ...disabledIconSx }
           }}
         >
           {icon}
@@ -92,8 +73,7 @@ function Thumb({ url, active, onClick, label, icon }: { url?: string; active: bo
         overflow: 'hidden',
         boxSizing: 'border-box',
         // 세로로 긴 이미지가 행 밖으로 넘치지 않게 칸 안에 가둔다 (2026-09-21 피드백)
-        '& img': { width: '100%', height: '100%', minWidth: 0, minHeight: 0, objectFit: 'contain', display: 'block' },
-        '& svg': { fontSize: 18, color: color.textSecondary }
+        '& img': { width: '100%', height: '100%', minWidth: 0, minHeight: 0, objectFit: 'contain', display: 'block' }
       }}
     >
       {url ? <img src={url} alt="" draggable={false} /> : icon}
@@ -224,9 +204,9 @@ export default function LayersPanel(): JSX.Element {
         </Box>
         {(
           [
-            ['alpha', <GridOnRounded key="a" />, '투명 픽셀 잠그기 (있는 픽셀에만 칠해집니다)'],
-            ['pixels', <BrushRounded key="p" />, '픽셀 잠그기 (칠하기·지우기 금지)'],
-            ['position', <OpenWithRounded key="m" />, '위치 잠그기 (이동·변형 금지)']
+            ['alpha', <Ico.checker key="a" />, '투명 픽셀 잠그기 (있는 픽셀에만 칠해집니다)'],
+            ['pixels', <Ico.brush key="p" />, '픽셀 잠그기 (칠하기·지우기 금지)'],
+            ['position', <Ico.move key="m" />, '위치 잠그기 (이동·변형 금지)']
           ] as const
         ).map(([k, icon, tip]) => (
           <IconToggle
@@ -238,7 +218,7 @@ export default function LayersPanel(): JSX.Element {
           />
         ))}
         <IconToggle
-          icon={<LockRounded />}
+          icon={<Ico.lock />}
           tooltip="모두 잠그기"
           on={!!active?.lock?.alpha && !!active.lock.pixels && !!active.lock.position}
           onClick={() => {
@@ -310,9 +290,9 @@ export default function LayersPanel(): JSX.Element {
                     editor.commit({ ...doc, layers: doc.layers.map((x) => (x.parentId !== null ? x : { ...x, visible: only ? x.id === l.id : true })) }, '이 레이어만 보기')
                   } else editor.commit(updateLayer(doc, l.id, { visible: !l.visible }), l.visible ? '레이어 숨기기' : '레이어 보이기')
                 }}
-                sx={{ width: 20, height: 20, flexShrink: 0, '& svg': { fontSize: 15, color: l.visible ? color.text : color.textDisabled } }}
+                sx={{ width: 20, height: 20, flexShrink: 0 }}
               >
-                {l.visible ? <VisibilityOutlined /> : <VisibilityOffOutlined />}
+                {l.visible ? <Ico.eye /> : <Ico.eyeOff />}
               </ButtonBase>
               {l.kind === 'group' ? (
                 <ButtonBase
@@ -321,18 +301,18 @@ export default function LayersPanel(): JSX.Element {
                     e.stopPropagation()
                     if (doc) editor.quiet(updateLayer(doc, l.id, { collapsed: !l.collapsed }))
                   }}
-                  sx={{ width: 14, flexShrink: 0, '& svg': { fontSize: 18 } }}
+                  sx={{ width: 14, flexShrink: 0, color: color.textSecondary }}
                 >
-                  {l.collapsed ? <ArrowRightRounded /> : <ArrowDropDownRounded />}
+                  {l.collapsed ? <Glyph.caretRight /> : <Glyph.caretDown />}
                 </ButtonBase>
               ) : l.clip ? (
-                <SubdirectoryArrowRightRounded aria-label="클리핑" sx={{ fontSize: 14, color: color.textSecondary, flexShrink: 0 }} />
+                <Glyph.clip aria-label="클리핑" aria-hidden={false} role="img" style={{ color: color.textSecondary }} />
               ) : null}
               <Thumb
                 label={`${l.name} 썸네일`}
                 active={isActive && !maskEditing && l.kind !== 'group'}
                 url={l.bitmap ? thumbUrl(l.bitmap) : undefined}
-                icon={l.kind === 'group' ? <FolderOutlined /> : l.kind === 'adjustment' ? <TuneRounded /> : undefined}
+                icon={l.kind === 'group' ? <Ico.folder /> : l.kind === 'adjustment' ? <Ico.contrast /> : undefined}
                 onClick={(e) => {
                   if (e.ctrlKey || e.metaKey) {
                     e.stopPropagation()
@@ -356,8 +336,8 @@ export default function LayersPanel(): JSX.Element {
                 />
               )}
               <Box sx={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: '3px' }}>
-                {l.kind === 'text' && <TitleRounded sx={{ fontSize: 13, color: color.textSecondary }} />}
-                {l.shape && <CategoryOutlined aria-label="도형" sx={{ fontSize: 13, color: color.textSecondary }} />}
+                {l.kind === 'text' && <Ico.type />}
+                {l.shape && <Ico.shape aria-label="도형" aria-hidden={false} role="img" />}
                 {renaming === l.id ? (
                   <Box
                     component="input"
@@ -392,7 +372,7 @@ export default function LayersPanel(): JSX.Element {
                   </Box>
                 )}
               </Box>
-              {l.lock && (l.lock.alpha || l.lock.pixels || l.lock.position) && <LockRounded aria-label="잠김" sx={{ fontSize: 13, color: color.textSecondary }} />}
+              {l.lock && (l.lock.alpha || l.lock.pixels || l.lock.position) && <Ico.lock aria-label="잠김" aria-hidden={false} role="img" />}
               {hasEffects(l.effects) && (
                 <Tooltip title="레이어 효과 (더블클릭하면 고칩니다)">
                   <Box
@@ -412,9 +392,8 @@ export default function LayersPanel(): JSX.Element {
                       e.stopPropagation()
                       openAdjustmentEditor(l)
                     }}
-                    sx={{ '& svg': { fontSize: 14 } }}
                   >
-                    <TuneRounded />
+                    <Ico.tune />
                   </ButtonBase>
                 </Tooltip>
               )}
@@ -438,16 +417,16 @@ export default function LayersPanel(): JSX.Element {
         }}
       >
         <FootButton
-          icon={<AutoAwesomeOutlined />}
+          icon={<Ico.sparkle />}
           tooltip="레이어 효과"
           disabled={!active || active.kind === 'group' || active.kind === 'adjustment'}
           onClick={() => active && editor.set({ dialog: { kind: 'effects', layerId: active.id } })}
         />
-        <FootButton icon={<CropSquareRounded />} tooltip="레이어 마스크 추가 (선택이 있으면 선택만 보이게)" disabled={!active} onClick={() => A.addMask()} />
-        <FootButton icon={<ContrastRounded />} tooltip="새 조정 레이어" disabled={!doc} onClick={(e) => setAdjMenu(e.currentTarget)} />
-        <FootButton icon={<CreateNewFolderOutlined />} tooltip="그룹 만들기 (Ctrl+G)" disabled={!selectedIds.length} onClick={A.group} />
-        <FootButton icon={<AddBoxOutlined />} tooltip="새 레이어 (Ctrl+Shift+N)" disabled={!doc} onClick={A.newLayer} />
-        <FootButton icon={<DeleteOutlineRounded />} tooltip="레이어 삭제" disabled={!selectedIds.length} onClick={A.deleteLayers} />
+        <FootButton icon={<Ico.mask />} tooltip="레이어 마스크 추가 (선택이 있으면 선택만 보이게)" disabled={!active} onClick={() => A.addMask()} />
+        <FootButton icon={<Ico.contrast />} tooltip="새 조정 레이어" disabled={!doc} onClick={(e) => setAdjMenu(e.currentTarget)} />
+        <FootButton icon={<Ico.folderNew />} tooltip="그룹 만들기 (Ctrl+G)" disabled={!selectedIds.length} onClick={A.group} />
+        <FootButton icon={<Ico.pageNew />} tooltip="새 레이어 (Ctrl+Shift+N)" disabled={!doc} onClick={A.newLayer} />
+        <FootButton icon={<Ico.trash />} tooltip="레이어 삭제" disabled={!selectedIds.length} onClick={A.deleteLayers} />
       </Box>
       <Menu anchorEl={adjMenu} open={!!adjMenu} onClose={() => setAdjMenu(null)} anchorOrigin={{ vertical: 'top', horizontal: 'left' }} transformOrigin={{ vertical: 'bottom', horizontal: 'left' }}>
         {ADJUSTMENT_KINDS.map((k) => (

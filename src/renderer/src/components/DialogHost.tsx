@@ -299,7 +299,7 @@ function RemoveBgDialog(): JSX.Element {
   }
   const radio = (k: BgMode, label: string, hint: string): JSX.Element => (
     <Box component="label" sx={{ display: 'flex', alignItems: 'baseline', gap: '6px' }}>
-      <input type="radio" name="bg-mode" checked={mode === k} onChange={() => (setMode(k), setBlocked(false))} style={{ margin: 0, accentColor: color.accent }} />
+      <input type="radio" name="bg-mode" checked={mode === k} onChange={() => (setMode(k), setBlocked(false))} style={{ margin: 0 }} />
       <b>{label}</b>
       <Box component="span" sx={{ fontSize: font.xs, color: color.textSecondary }}>
         {hint}
@@ -453,7 +453,7 @@ function RecoverDialog({ items }: { items: { id: string; name: string; path: str
                 else n.delete(it.id)
                 setPick(n)
               }}
-              style={{ margin: 0, accentColor: color.accent }}
+              style={{ margin: 0 }}
             />
             <b>{it.name}</b>
             <Box component="span" sx={{ fontSize: font.xs, color: color.textSecondary }}>
@@ -580,7 +580,7 @@ function MoreAdjustHost({ which, layerId }: { which: MoreAdjustKind; layerId?: s
                 ] as const
               ).map(([k, label]) => (
                 <Box key={k} component="label" sx={{ display: 'flex', alignItems: 'center', gap: '4px', mr: '10px' }}>
-                  <input type="radio" name="cb-tone" checked={tone === k} onChange={() => setTone(k)} style={{ margin: 0, accentColor: color.accent }} />
+                  <input type="radio" name="cb-tone" checked={tone === k} onChange={() => setTone(k)} style={{ margin: 0 }} />
                   {label}
                 </Box>
               ))}
@@ -921,7 +921,7 @@ function StrokeDialog(): JSX.Element {
           ] as const
         ).map(([k, label]) => (
           <Box key={k} component="label" sx={{ display: 'flex', alignItems: 'center', gap: '4px', mr: '12px' }}>
-            <input type="radio" name="stroke-pos" checked={pos === k} onChange={() => setPos(k)} style={{ margin: 0, accentColor: color.accent }} />
+            <input type="radio" name="stroke-pos" checked={pos === k} onChange={() => setPos(k)} style={{ margin: 0 }} />
             {label}
           </Box>
         ))}
@@ -964,7 +964,7 @@ function NewGuideDialog(): JSX.Element {
       <Row label="방향" labelWidth={48}>
         {(['v', 'h'] as const).map((a) => (
           <Box key={a} component="label" sx={{ display: 'flex', alignItems: 'center', gap: '4px', mr: '12px' }}>
-            <input type="radio" name="guide-axis" checked={axis === a} onChange={() => setAxis(a)} style={{ margin: 0, accentColor: color.accent }} />
+            <input type="radio" name="guide-axis" checked={axis === a} onChange={() => setAxis(a)} style={{ margin: 0 }} />
             {a === 'v' ? '세로' : '가로'}
           </Box>
         ))}

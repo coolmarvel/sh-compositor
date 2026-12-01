@@ -120,7 +120,7 @@ npm run dist:win     # → release/SH-Compositor-Setup-<version>.exe (WSL 에서
 - P3 추가: 조정 `core/adjust2.ts`(흑백·색상 균형·활기·포스터화·한계값) · 필터 `core/filters.ts`(언샤프·하이 패스·모자이크·중간값) · 외부 광선 `core/effects.ts` · `panels/HistogramPanel.tsx` · 가장자리 다듬기 `DialogHost RefineEdgeDialog`
 - 패널: `panels/{LayersPanel,HistoryPanel,SwatchesPanel,NavigatorPanel,PanelTabs}.tsx` · 보기 계산 `editor/view.ts` · 커서 `editor/cursor.ts`
 - 화면: `App.tsx`(셸·메뉴·단축키) · `components/{CanvasView,ToolRail,ToolHeader,TabStrip,DialogHost}.tsx` · `components/panels/*` · `components/dialogs/*` · `components/chrome/*`
-- 디자인 토큰: `styles/tokens.ts`(SSOT) + `skins.ts`(13종) + `theme.ts`(MUI 재스킨) — 계약은 루트 `DESIGN.md`
+- 디자인 토큰: `design-tokens/`(sh-design-system 0.1.3 `brand-compositor` 생성 파일, `sh-ds.json`) → `styles/tokens.ts`(앱 이름으로 묶음) + `skins.ts`(13종, 기본 회색) + `theme.ts`(MUI 재스킨) · 아이콘 `components/icons.tsx`(두 색 `Ico`·단색 `Glyph`) — 계약은 루트 `DESIGN.md`, 회귀 검사 `test/design-system.test.ts`
 
 **새 도구** = `tools/*.ts` 핸들러 + `tools/index.ts` 등록 + `ToolRail` 아이콘 + `ToolHeader` 옵션 + `store.ts` ToolSettings.
 **새 메뉴 동작** = `editor/actions.ts` 함수 + `App.tsx` 메뉴·단축키 + E2E 한 줄.
@@ -162,10 +162,11 @@ npm run dist:win     # → release/SH-Compositor-Setup-<version>.exe (WSL 에서
 
 ## 디자인 시스템 (클래식)
 
-디자인 레퍼런스: 자매 앱 클래식 계약 — sh-messenger·remote-assist(타이틀바·상태 줄·그룹 박스) + sh-web-editor(도구 버튼·메뉴 바·대화상자)
-+ DEXT5 스킨 13종. 파일 변환기 ADR-0007 에서 확정된 것을 상속했다 (oh-my-design CLI 는 쓰지 않음).
-디자인 계약은 루트 **`DESIGN.md`**. 색·간격은 `styles/tokens.ts` 에서만 정하고 코드에 임의 값을 넣지 않는다.
-사용자 선호: **클래식**(반경 0·1px·12px 돋움·베벨) — 둥근 카드·그림자 많은 "모던 웹" 스타일로 바꾸지 않는다.
+디자인 레퍼런스: **sh-design-system 0.1.3 `sh-classic`**, 테마 `brand-compositor` (`sh-ds.json`, 원본 `.claude/data/references/sh-classic/DESIGN.md`). ADR-0008.
+값은 `design-tokens/`(생성 파일, 직접 고치지 않음) → `styles/tokens.ts` 로만 들어온다. 올릴 때 `node ~/sh-design-system/bin/sh-ds.mjs update` 후 `npm test`.
+디자인 계약은 루트 **`DESIGN.md`**. 색·간격은 토큰에서만 가져오고 코드에 임의 값을 넣지 않는다.
+사용자 선호: **클래식**(반경 0·1px·맑은 고딕 12px·베벨·회색 크롬·두 색 평면 아이콘) — 둥근 카드·그림자 많은 "모던 웹" 스타일로 바꾸지 않는다.
+돋움·10px 미만·비정수 글자 크기, `@mui/icons-material` 단색 아이콘, 탭 선택 시 굵게는 금지 (`test/design-system.test.ts` 가 잡는다).
 
 ## 하네스 (Harness Engineering)
 

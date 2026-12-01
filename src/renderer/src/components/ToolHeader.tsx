@@ -3,15 +3,6 @@ import Button from '@mui/material/Button'
 import Select from '@mui/material/Select'
 import Tooltip from '@mui/material/Tooltip'
 import MenuItem from '@mui/material/MenuItem'
-import FlipRounded from '@mui/icons-material/FlipRounded'
-import AlignHorizontalLeftRounded from '@mui/icons-material/AlignHorizontalLeftRounded'
-import AlignHorizontalCenterRounded from '@mui/icons-material/AlignHorizontalCenterRounded'
-import AlignHorizontalRightRounded from '@mui/icons-material/AlignHorizontalRightRounded'
-import AlignVerticalTopRounded from '@mui/icons-material/AlignVerticalTopRounded'
-import AlignVerticalCenterRounded from '@mui/icons-material/AlignVerticalCenterRounded'
-import AlignVerticalBottomRounded from '@mui/icons-material/AlignVerticalBottomRounded'
-import ViewColumnRounded from '@mui/icons-material/ViewColumnRounded'
-import ViewStreamRounded from '@mui/icons-material/ViewStreamRounded'
 import * as A from '../editor/actions'
 import { editor, useEditor, useDoc } from '../editor/store'
 import { toolInfo } from '../tools'
@@ -27,6 +18,7 @@ import { objectSession, adjustObject } from '../editor/objectSelect'
 import { Group, GDivider, BarInput, SliderControl, ToggleChip, IconBevel, Hint, selectSx } from './bar'
 import { Check } from './dialogs/parts'
 import { ui } from '../theme'
+import { Ico } from './icons'
 
 const { color, chrome, size, space, font, surface } = ui
 
@@ -90,25 +82,21 @@ function MoveHeader(): JSX.Element {
             }
           />
           <Num label="각도" value={t.rotation} unit="°" width={52} onCommit={(rotation) => set({ rotation })} />
-          <IconBevel icon={<FlipRounded />} tooltip="좌우 반전" onClick={() => doc && !positionLocked(l, (m) => editor.toast('info', m)) && editor.commit(flipLayer(doc, l.id, true), '좌우 반전')} />
-          <IconBevel
-            icon={<FlipRounded sx={{ transform: 'rotate(90deg)' }} />}
-            tooltip="상하 반전"
-            onClick={() => doc && !positionLocked(l, (m) => editor.toast('info', m)) && editor.commit(flipLayer(doc, l.id, false), '상하 반전')}
-          />
+          <IconBevel icon={<Ico.flipH />} tooltip="좌우 반전" onClick={() => doc && !positionLocked(l, (m) => editor.toast('info', m)) && editor.commit(flipLayer(doc, l.id, true), '좌우 반전')} />
+          <IconBevel icon={<Ico.flipV />} tooltip="상하 반전" onClick={() => doc && !positionLocked(l, (m) => editor.toast('info', m)) && editor.commit(flipLayer(doc, l.id, false), '상하 반전')} />
           <GDivider />
         </>
       ) : (
         <Hint>레이어를 고르면 위치·크기를 숫자로 바꿀 수 있습니다.</Hint>
       )}
-      <IconBevel icon={<AlignHorizontalLeftRounded />} tooltip="왼쪽 맞춤 (선택 영역 › 캔버스 › 고른 레이어들 기준)" onClick={() => A.alignLayers('left')} />
-      <IconBevel icon={<AlignHorizontalCenterRounded />} tooltip="가로 가운데 맞춤" onClick={() => A.alignLayers('hcenter')} />
-      <IconBevel icon={<AlignHorizontalRightRounded />} tooltip="오른쪽 맞춤" onClick={() => A.alignLayers('right')} />
-      <IconBevel icon={<AlignVerticalTopRounded />} tooltip="위쪽 맞춤" onClick={() => A.alignLayers('top')} />
-      <IconBevel icon={<AlignVerticalCenterRounded />} tooltip="세로 가운데 맞춤" onClick={() => A.alignLayers('vcenter')} />
-      <IconBevel icon={<AlignVerticalBottomRounded />} tooltip="아래쪽 맞춤" onClick={() => A.alignLayers('bottom')} />
-      <IconBevel icon={<ViewColumnRounded />} tooltip="가로로 고르게 분포 (3장 이상)" onClick={() => A.distributeLayers('h')} />
-      <IconBevel icon={<ViewStreamRounded />} tooltip="세로로 고르게 분포 (3장 이상)" onClick={() => A.distributeLayers('v')} />
+      <IconBevel icon={<Ico.alignLeft />} tooltip="왼쪽 맞춤 (선택 영역 › 캔버스 › 고른 레이어들 기준)" onClick={() => A.alignLayers('left')} />
+      <IconBevel icon={<Ico.alignHCenter />} tooltip="가로 가운데 맞춤" onClick={() => A.alignLayers('hcenter')} />
+      <IconBevel icon={<Ico.alignRight />} tooltip="오른쪽 맞춤" onClick={() => A.alignLayers('right')} />
+      <IconBevel icon={<Ico.alignTop />} tooltip="위쪽 맞춤" onClick={() => A.alignLayers('top')} />
+      <IconBevel icon={<Ico.alignVCenter />} tooltip="세로 가운데 맞춤" onClick={() => A.alignLayers('vcenter')} />
+      <IconBevel icon={<Ico.alignBottom />} tooltip="아래쪽 맞춤" onClick={() => A.alignLayers('bottom')} />
+      <IconBevel icon={<Ico.distributeH />} tooltip="가로로 고르게 분포 (3장 이상)" onClick={() => A.distributeLayers('h')} />
+      <IconBevel icon={<Ico.distributeV />} tooltip="세로로 고르게 분포 (3장 이상)" onClick={() => A.distributeLayers('v')} />
       <GDivider />
       <Check label="비율 고정" checked={s.showTransformControls} onChange={(v) => editor.setSettings({ showTransformControls: v })} />
       <Check label="자동 선택 (누른 레이어)" checked={s.autoSelect} onChange={(autoSelect) => editor.setSettings({ autoSelect })} />
@@ -669,7 +657,7 @@ export default function ToolHeader(): JSX.Element {
             onChange={(gradientShape) => editor.setSettings({ gradientShape })}
           />
           <Check label="뒤집기" checked={s.gradientReverse} onChange={(gradientReverse) => editor.setSettings({ gradientReverse })} />
-          <Check label="전경색 → 투명" checked={s.gradientToTransparent} onChange={(gradientToTransparent) => editor.setSettings({ gradientToTransparent })} />
+          <Check label="전경색에서 투명으로" checked={s.gradientToTransparent} onChange={(gradientToTransparent) => editor.setSettings({ gradientToTransparent })} />
         </>
       )
       break
@@ -709,7 +697,7 @@ export default function ToolHeader(): JSX.Element {
         gap: `${space.sm}px`,
         px: `${space.base}px`,
         background: surface.toolbar2,
-        borderBottom: `1px solid ${chrome.frame}`,
+        borderBottom: `1px solid ${chrome.toolbarHairline}`,
         overflowX: 'auto',
         '& > *': { flexShrink: 0 }
       }}

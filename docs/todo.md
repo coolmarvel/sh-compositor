@@ -1,7 +1,7 @@
 ---
 title: TODO
 created: 2026-09-21
-updated: 2026-11-27
+updated: 2026-12-01
 domain: development
 ---
 
@@ -12,6 +12,7 @@ domain: development
 
 ## P1 — 다음 릴리스에서 다뤄야 함
 
+- [ ] v1.2.3(디자인 시스템 0.1.3: 회색 크롬·맑은 고딕·두 색 아이콘) 설치 확인 — 도구 레일·레이어 패널 아이콘이 16px 에서 알아보기 쉬운지, 탭 줄 높이(문서 26·패널 27)가 어색하지 않은지 (2026-12-01)
 - [ ] v1.2.2(exe 파일 설명 SH Compositor) 설치 확인 — `D:\SH Compositor`, 작업 관리자 이름 (2026-11-27)
 - [ ] v1.2.1 설치본 사용자 테스트 → AI 지우개(J) 실제 사진에서 사람·창문 지우기 품질과 시간(목표 5초 안팎), 간편 AI 메뉴의 배경 흐리게·흰색·누끼 체감
 
@@ -50,7 +51,7 @@ domain: development
 ## P3 — 품질
 
 
-- [ ] 파일 변환기와 공용 모듈(core 10종·chrome·dialogs) 동기화 방식 결정 (복사 유지 vs 공용 패키지)
+- [ ] 파일 변환기와 공용 모듈(core 10종·chrome·dialogs·`styles/`·`components/icons.tsx`) 동기화 방식 결정 (복사 유지 vs 공용 패키지). 0.1.3 적용 때 두 곳을 같은 내용으로 맞췄다
 - [ ] macOS 빌드 (packaging.md)
 
 ## P4 — 아이디어

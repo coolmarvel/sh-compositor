@@ -6,3 +6,6 @@ docs/
 *.md
 src/renderer/src/styles/skins.ts
 package-lock.json
+# sh-ds 생성 파일 (sh-ds update 가 다시 쓴다)
+sh-ds.json
+design-tokens/

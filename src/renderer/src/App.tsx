@@ -26,7 +26,7 @@ import { clearGuides } from './editor/guides'
 import { runCommand } from './editor/commands'
 import { toolInfo } from './tools'
 import { getLayer, canUndo, canRedo, undoLabel, redoLabel, ADJUSTMENT_KINDS } from '@core/index'
-import { applySkin, loadSkin } from './styles/tokens'
+import { chooseSkin, loadSkin } from './styles/tokens'
 import { SKINS, SKIN_LABELS, type SkinName } from './styles/skins'
 import { dims } from './util/format'
 import { useCursor } from './editor/cursor'
@@ -515,7 +515,7 @@ export default function App(): JSX.Element {
           submenu: (Object.keys(SKINS) as SkinName[]).map((name) => ({
             label: SKIN_LABELS[name],
             onClick: () => {
-              applySkin(name)
+              chooseSkin(name)
               setSkin(name)
             },
             checked: skin === name
@@ -545,7 +545,7 @@ export default function App(): JSX.Element {
   ]
 
   const info = toolInfo(tool)
-  const zoom = tab?.view ? `${Math.round(tab.view.zoom * 1000) / 10}%` : '—'
+  const zoom = tab?.view ? `${Math.round(tab.view.zoom * 1000) / 10}%` : '-'
   const message =
     progress?.label ??
     (quickMask
