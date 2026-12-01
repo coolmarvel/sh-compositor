@@ -33,6 +33,9 @@ domain: development
 - **검증**: `npm run typecheck` 통과 · `npm test` **116 통과**(+8) · `npm run build` · Electron E2E `npm run e2e` **134/135**(K2 "분석 중 화면 멈춤" 1239ms 하나 실패 - 다른 에이전트 7개가 돌던 부하 load 33 에서의 시간 측정,
   같은 빌드로 K 묶음만 다시 돌려 **7/7**) · 웹 `build:web` + `e2e:web` **17/17** · 서버·MCP 는 안 건드려 미실행 · 남은 Electron 프로세스 없음.
   `test/e2e/shots.mjs` 로 본 화면·메뉴 스크린샷 확인(회색 크롬, 두 색 아이콘, 탭). `format:check` 는 이번에 안 건드린 6개 파일(HelpDialog·e2e 등)이 원래부터 걸린다.
+- **커밋·푸시**(사용자 지시로 에이전트가 수행): `7f07737` → origin/main.
+- **전달**: `npm run dist:win`(모델 확인 → build → electron-builder) → `바탕화면\seonghyun\SH-Compositor-Setup-1.2.3.exe`(325 MB, SHA-256 `0ee99f13…`, 복사본 일치), 1.2.2 인스톨러 삭제.
+  이 PC 재설치는 하지 않았다(사용자가 설치 후 확인 - todo P1).
 
 ## 2026-11-27 — exe 파일 설명을 SH Compositor 로 (v1.2.2)
 
